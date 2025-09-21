@@ -30,38 +30,45 @@
     </script>
 </c:if>
 <form:form modelAttribute="task" action="/tasks/edit/${task.task_id}" enctype="multipart/form-data">
-<h2>Cập  nhật công việc </h2>
-    <form:label path="task_id">Tên công việc</form:label>
+    <h2>Cập nhật công việc</h2>
+
+    <form:label path="task_id">Mã công việc</form:label>
     <form:input path="task_id" readonly="true"/><br>
+
     <form:label path="task_name">Tên công việc</form:label>
-    <form:input path="task_name"/><br>
+    <form:input path="task_name" required="true"/><br>
     <form:errors path="task_name" cssClass="error"/><br>
+
     <form:label path="assignee_name">Tên người thực hiện</form:label>
-    <form:input path="assignee_name"/><br>
+    <form:input path="assignee_name" required="true"/><br>
     <form:errors path="assignee_name" cssClass="error"/><br>
+
     <form:label path="due_date">Ngày hết hạn</form:label>
-    <form:input path="due_date" placeholder="yyyy-MM-dd"/><br>
+    <form:input path="due_date" placeholder="yyyy-MM-dd" required="true"/><br>
     <form:errors path="due_date" cssClass="error"/><br>
+
     <form:label path="priority">Mức độ ưu tiên</form:label><br>
-    <lable>Cao</lable>
-    <input type="radio" name="priority" value="high"/>
-    <lable>Trung bình</lable>
-    <input type="radio" name="priority" value="medium"/>
-    <lable>Thấp</lable>
-    <input type="radio" name="priority" value="low"/>
+    <form:radiobutton path="priority" value="high" /> Cao
+    <form:radiobutton path="priority" value="medium" /> Trung bình
+    <form:radiobutton path="priority" value="low" /> Thấp<br>
+
     <form:label path="attachment_url">Hình ảnh</form:label>
-    <input type="file" name="attachment_url" value="${task.attachment_url}"/><br>
+    <input type="file" name="attachment_url"/><br>
     <input type="hidden" name="oldTaskUrl" value="${oldTaskUrl}">
-    <img height="50" width="50" src="${oldTaskUrl}" alt="">
+    <img height="50" width="50" src="${oldTaskUrl}" alt="Hình ảnh cũ"/>
+
     <form:label path="description">Mô tả công việc</form:label>
-    <form:input path="description"/><br>
+    <form:input path="description" required="true"/><br>
     <form:errors path="description" cssClass="error"/><br>
+
+    <form:label path="status">Trạng thái</form:label>
     <form:select path="status">
         <form:option value="0">Hoàn thành</form:option>
-        <form:option value="1">chưa hoàn thành</form:option>
+        <form:option value="1">Chưa hoàn thành</form:option>
         <form:option value="2">Đã hủy</form:option>
-    </form:select>
-    <form:button type="submit">Thêm</form:button>
+    </form:select><br>
+
+    <form:button type="submit">Cập nhật</form:button>
 </form:form>
 
 </body>

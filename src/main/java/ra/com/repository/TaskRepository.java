@@ -12,8 +12,31 @@ public class TaskRepository {
     @PersistenceContext
     private EntityManager entityManager;
 
-    public List<Task> findAll() {
-        return entityManager.createQuery("from Task", Task.class).getResultList();
+    public List<Task> findAll(int page, int size, String search) {
+        int offset = (page > 0)?(page-1)*size:0;
+        if(search != null && !search.isEmpty()){
+            return entityManager.createQuery("from Task where task_name like :search", Task.class)
+                    .setParameter("search","%"+ search+"%")
+                    .setFirstResult(offset)
+                    .setMaxResults(size)
+                    .getResultList();
+        }else {
+            return entityManager.createQuery("from Task", Task.class)
+                    .setFirstResult(offset)
+                    .setMaxResults(size)
+                    .getResultList();
+        }
+
+    }
+    public Long count(String search) {
+        if(search != null && !search.isEmpty()){
+            return entityManager.createQuery("select count (id) from Task where task_name like :search", Long.class)
+                    .setParameter("search", "%"+search+"%")
+                    .getSingleResult();
+        }else {
+            return entityManager.createQuery("select count(id) from Task",Long.class)
+                    .getSingleResult();
+        }
     }
 
     public boolean save(Task task) {

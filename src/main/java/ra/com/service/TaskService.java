@@ -19,8 +19,8 @@ public class TaskService {
     private UploadService uploadService;
 
     @Transactional
-    public List<Task> findAll() {
-        return taskRepository.findAll();
+    public List<Task> findAll(int page, int pageSize, String search) {
+        return taskRepository.findAll(page, pageSize, search);
     }
 
     @Transactional
@@ -77,7 +77,7 @@ public class TaskService {
             imageUrlUpdate = taskDtoUpdate.getOldTaskUrl();
         }
         Task task = new Task();
-        task.setTask_id(task.getTask_id());
+        task.setTask_id(taskDtoUpdate.getTask_id()); ;
         task.setTask_name(taskDtoUpdate.getTask_name());
         task.setAssignee_name(taskDtoUpdate.getAssignee_name());
         task.setDue_date(taskDtoUpdate.getDue_date());
@@ -91,5 +91,8 @@ public class TaskService {
     @Transactional
     public boolean deleteTaskById(int task_id) {
         return taskRepository.deleteById(task_id);
+    }
+    public Long count(String search) {
+        return taskRepository.count(search);
     }
 }

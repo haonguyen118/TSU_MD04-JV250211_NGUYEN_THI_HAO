@@ -14,6 +14,9 @@
         table,thead,th,td{
             border: 1px solid black;
         }
+        .active{
+
+        }
     </style>
 </head>
 <body>
@@ -23,6 +26,10 @@
     </script>
 </c:if>
 <h1>Danh sách công việc</h1>
+<form action="<%=request.getContextPath()%>/tasks" method="get">
+    <input type="text" name="search" value="${search}" placeholder="Tìm kiếm...">
+    <button type="submit">Tìm kiếm</button>
+</form>
 <a href="<%=request.getContextPath()%>/tasks/add">Thêm mới công việc</a>
 <table>
     <thead>
@@ -41,7 +48,7 @@
     <tbody>
     <c:forEach var="t" items="${tasks}" varStatus="loop">
         <tr>
-        <td>${loop.index+1}</td>
+        <td>${(page-1)*size+loop.count}</td>
         <td>${t.task_name}</td>
         <td>${t.assignee_name}</td>
         <td>${t.due_date}</td>
@@ -59,5 +66,10 @@
     </c:forEach>
     </tbody>
 </table>
+<div style="display: flex; justify-content: center; gap: 10px">
+    <c:forEach var="p" items="${pageList}">
+        <a  style="background-color: blue; color: white; width: 20px;" class="<c:if test="${page == p}">active</c:if> " href="/tasks?page =${p} & size = ${size} & search =${param.search}">${p}</a>
+    </c:forEach>
+</div>
 </body>
 </html>
